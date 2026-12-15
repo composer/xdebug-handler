@@ -68,7 +68,7 @@ class Status
         }
 
         $this->modeOff = $mode === 'off';
-        $this->pid = (int) getmypid();
+        $this->pid = function_exists('getmypid') ? (int) getmypid() : 0;
     }
 
     /**
